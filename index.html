@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Anime - Comunidad de Anime</title>
+    <link rel="icon" type="image/jpg" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXzrHAdW80JZmHXUmspkGDex_cyUnjyVP8dQtW0C0LPBAeKqg0ujJV6xQ&s=10">
+    <style>
+           body {
+            margin: 0;
+            font-family: Times New Roman, sans-serif;
+            background: linear-gradient(rgba(200,200,200,0.5), rgba(200,200,200,0.5)),
+                        url("https://i.pinimg.com/564x/7d/4f/ba/7d4fbad76cdfd77dc086798398b22211.jpg") no-repeat center center fixed;
+            background-size: cover; }
+        :root {
+            --primary-color: #Black;
+            --secondary-color: #Green;
+            --background-color: #Red;
+            --card-color: #Orange;
+            --text-primary: #White;
+            --text-secondary: #Black;
+            --border-color: #dddfe2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 60px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--card-color);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 8px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 240px;
+            margin: 0 20px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: none;
+            background-color: var(--background-color);
+            font-size: 14px;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .nav-icon:hover {
+            background-color: var(--background-color);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 25%;
+            padding: 20px;
+            position: sticky;
+            top: 80px;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+
+        .sidebar-section {
+            background-color: var(--card-color);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-title {
+            font-size: 18px;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar-item:hover {
+            background-color: var(--background-color);
+        }
+
+        .sidebar-item i {
+            margin-right: 10px;
+            font-size: 20px;
+            color: var(--primary-color);
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            max-width: 680px;
+        }
+
+        .create-post {
+            background-color: var(--card-color);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .post-input {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .post-input img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .post-input input {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 20px;
+            border: none;
+            background-color: var(--background-color);
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+        }
+
+        .post-action {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .post-action:hover {
+            background-color: var(--background-color);
+        }
+
+        .post-action i {
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        .live-video {
+            color: #f02849;
+        }
+
+        .photo-video {
+            color: #45bd62;
+        }
+
+        .feeling {
+            color: #f7b928;
+        }
+
+        /* Tab Styles */
+        .tab-container {
+            display: flex;
+            background-color: var(--card-color);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab:hover {
+            background-color: var(--background-color);
+        }
+
+        .tab.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Card Styles */
+        .card {
+            background-color: var(--card-color);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .card-header img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .card-time {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .card-content {
+            margin-bottom: 12px;
+        }
+
+        .card-image {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid var(--border-color);
+            padding-top: 8px;
+        }
+
+        .card-action {
+            display: flex;
+            align-items: center;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .card-action:hover {
+            background-color: var(--background-color);
+        }
+
+        .card-action i {
+            margin-right: 6px;
+        }
+
+        /* Anime List Styles */
+        .anime-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .anime-item {
+            background-color: var(--card-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .anime-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .anime-image {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .anime-info {
+            padding: 12px;
+        }
+
+        .anime-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .anime-genre {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Contact Form Styles */
+        .contact-form {
+            display: grid;
+            gap: 12px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: var(--background-color);
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #166fe5;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--card-color);
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .sidebar {
+                display: none;
+            }
+            
+            .container {
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+            
+            .search-bar {
+                order: 3;
+                max-width: 100%;
+                margin: 10px 0 0 0;
+            }
+            
+            .nav-icons {
+                margin-left: auto;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-dragon"></i>
+                <span>Mundo Anime</span>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar en Mundo Anime">
+            </div>
+            
+            <div class="nav-icons">
+                <div class="nav-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="nav-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="nav-icon">
+                    <i class="fas fa-tv"></i>
+                </div>
+                <div class="nav-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="nav-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-item">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Tu Perfil</span>
+                </div>
+                <div class="sidebar-item">
+                    <i class="fas fa-users"></i>
+                    <span>Amigos</span>
+                </div>
+                <div class="sidebar-item">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Videos</span>
+                </div>
+                <div class="sidebar-item">
+                    <i class="fas fa-images"></i>
+                    <span>Fotos</span>
+                </div>
+                <div class="sidebar-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Eventos</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Tus Grupos</h3>
+                <div class="sidebar-item">
+                    <i class="fas fa-users"></i>
+                    <span>Anime Lovers</span>
+                </div>
+                <div class="sidebar-item">
+                    <i class="fas fa-users"></i>
+                    <span>Cosplay México</span>
+                </div>
+                <div class="sidebar-item">
+                    <i class="fas fa-users"></i>
+                    <span>Estudio Ghibli Fans</span>
+                </div>
+                <div class="sidebar-item">
+                    <i class="fas fa-users"></i>
+                    <span>Shonen Jump</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Animes Populares</h3>
+                <div class="sidebar-item">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Attack on Titan</span>
+                </div>
+                <div class="sidebar-item">
+                    <i class="fas fa-play-circle"></i>
+                    <span>Demon Slayer</span>
+                </div>
+                <div class="sidebar-item">
+                    <i class="fas fa-play-circle"></i>
+                    <span>My Hero Academia</span>
+                </div>
+                <div class="sidebar-item">
+                    <i class="fas fa-play-circle"></i>
+                    <span>One Piece</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Create Post -->
+            <div class="create-post">
+                <div class="post-input">
+                    <img src="https://i.pinimg.com/564x/7d/4f/ba/7d4fbad76cdfd77dc086798398b22211.jpg" alt="Usuario">
+                    <input type="text" placeholder="¿Qué estás viendo, [Usuario]?">
+                </div>
+                <div class="post-actions">
+                    <div class="post-action live-video">
+                        <i class="fas fa-video"></i>
+                        <span>Video en vivo</span>
+                    </div>
+                    <div class="post-action photo-video">
+                        <i class="fas fa-images"></i>
+                        <span>Foto/Video</span>
+                    </div>
+                    <div class="post-action feeling">
+                        <i class="fas fa-laugh-beam"></i>
+                        <span>Sentimiento/Actividad</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tab-container">
+                <div class="tab active" onclick="openTab(event, 'tab1')">Inicio</div>
+                <div class="tab" onclick="openTab(event, 'tab2')">Información</div>
+                <div class="tab" onclick="openTab(event, 'tab3')">Páginas</div>
+                <div class="tab" onclick="openTab(event, 'tab4')">Galería</div>
+                <div class="tab" onclick="openTab(event, 'tab5')">Contacto</div>
+            </div>
+
+            <!-- Tab Contents -->
+            <div id="tab1" class="tab-content active">
+                <!-- Sample Posts -->
+                <div class="card">
+                    <div class="card-header">
+                        <img src="https://i.pinimg.com/564x/7d/4f/ba/7d4fbad76cdfd77dc086798398b22211.jpg" alt="Usuario">
+                        <div>
+                            <div class="card-title">Anime Fan</div>
+                            <div class="card-time">Hace 2 horas</div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>¡Acabo de terminar de ver Jujutsu Kaisen! ¿Alguien más está emocionado por la segunda temporada?</p>
+                    </div>
+                    <img src="https://cdn.myanimelist.net/images/anime/1171/109222l.jpg" alt="Jujutsu Kaisen" class="card-image">
+                    <div class="card-actions">
+                        <div class="card-action">
+                    <iclass="fasfa-thumbs-up"></i>
+                            <span>Me gusta</span>
+                        </div>
+                        <div class="card-action">
+                            <i class="fas fa-comment"></i>
+                            <span>Comentar</span>
+                        </div>
+                        <div class="card-action">
+                            <i class="fas fa-share"></i>
+                            <span>Compartir</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <img src="https://i.pinimg.com/564x/7d/4f/ba/7d4fbad76cdfd77dc086798398b22211.jpg" alt="Usuario">
+                        <div>
+                            <div class="card-title">Cosplayer Pro</div>
+                            <div class="card-time">Ayer a las 15:30</div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p>¡Mi nuevo cosplay de Mikasa de Attack on Titan está listo! Próximamente fotos profesionales.</p>
+                    </div>
+                    <div class="card-actions">
+                        <div class="card-action">
+                            <i class="fas fa-thumbs-up"></i>
+                            <span>Me gusta</span>
+                        </div>
+                        <div class="card-action">
+                            <i class="fas fa-comment"></i>
+                            <span>Comentar</span>
+                        </div>
+                        <div class="card-action">
+                            <i class="fas fa-share"></i>
+                            <span>Compartir</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab2" class="tab-content">
+                <div class="card">
+                    <h2>Información General sobre Anime</h2>
+                    <p>El anime es un estilo de animación originario de Japón que ha ganado popularidad mundial. Aquí encontrarás información sobre sus inicios, categorías y estudios más importantes.</p>
+                    
+                    <div class="anime-list">
+                        <div class="anime-item">
+                            <img src="https://cdn.myanimelist.net/images/anime/10/18793l.jpg" alt="Inicios del Anime" class="anime-image">
+                            <div class="anime-info">
+                                <div class="anime-title">Inicios del Anime</div>
+                                <div class="anime-genre">Historia</div>
+                                <button class="btn btn-primary" style="margin-top: 8px; width: 100%;" onclick="alert('¡Gracias por el click!')">Ver más</button>
+                            </div>
+                        </div>
+                        
+                        <div class="anime-item">
+                            <img src="https://cdn.myanimelist.net/images/anime/1244/138851l.jpg" alt="Categorías" class="anime-image">
+                            <div class="anime-info">
+                                <div class="anime-title">Categorías</div>
+                                <div class="anime-genre">Géneros</div>
+                                <button class="btn btn-primary" style="margin-top: 8px; width: 100%;" onclick="alert('¡Gracias por el click!')">Ver más</button>
+                            </div>
+                        </div>
+                        
+                        <div class="anime-item">
+                            <img src="https://cdn.myanimelist.net/images/anime/1694/110237l.jpg" alt="Estudio Ghibli" class="anime-image">
+                            <div class="anime-info">
+                                <div class="anime-title">Estudio Ghibli</div>
+                                <div class="anime-genre">Animación</div>
+                                <button class="btn btn-primary" style="margin-top: 8px; width: 100%;" onclick="alert('¡Gracias por el click!')">Ver más</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab3" class="tab-content">
+                <div class="card">
+                    <h2>Páginas Recomendadas</h2>
+                    <p>Descubre las mejores plataformas para ver anime y mantenerte actualizado con el mundo del anime.</p>
+                    
+                    <div class="anime-list">
+                        <div class="anime-item">
+                            <img src="https://static.crunchyroll.com/cr-spider/8b0cda5d4d/img/cr-logo.png" alt="Crunchyroll" class="anime-image">
+                            <div class="anime-info">
+                                <div class="anime-title">Crunchyroll</div>
+                                <div class="anime-genre">Streaming</div>
+                                <button class="btn btn-primary" style="margin-top: 8px; width: 100%;" onclick="window.open('https://www.crunchyroll.com', '_blank')">Visitar</button>
+                            </div>
+                        </div>
+                        
+                        <div class="anime-item">
+                            <img src="https://m.animeflv.net/assets/animeflv_logo.png" alt="Anime FLV" class="anime-image">
+                            <div class="anime-info">
+                                <div class="anime-title">Anime FLV</div>
+                                <div class="anime-genre">Streaming</div>
+                                <button class="btn btn-primary" style="margin-top: 8px; width: 100%;" onclick="window.open('https://m.animeflv.net', '_blank')">Visitar</button>
+                            </div>
+                        </div>
+                        
+                        <div class="anime-item">
+                            <img src="https://www.mundodonghua.com/wp-content/uploads/2023/06/cropped-logo.png" alt="Mundo Donghua" class="anime-image">
+                            <div class="anime-info">
+                                <div class="anime-title">Mundo Donghua</div>
+                                <div class="anime-genre">Animación China</div>
+                                <button class="btn btn-primary" style="margin-top: 8px; width: 100%;" onclick="window.open('https://www.mundodonghua.com', '_blank')">Visitar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab4" class="tab-content">
+                <div class="card">
+                    <h2>Galería de Fotos</h2>
+                    <p>Explora nuestra colección de imágenes del mundo del anime.</p>
+                    
+                    <div class="anime-list">
+                        <div class="anime-item">
+                            <img src="https://cdn.myanimelist.net/images/anime/1286/99889l.jpg" alt="Demon Slayer" class="anime-image">
+                            <div class="anime-info">
+                                <div class="anime-title">Demon Slayer</div>
+                                <div class="anime-genre">Shonen</div>
+                            </div>
+                        </div>
+                        
+                        <div class="anime-item">
+                            <img src="https://cdn.myanimelist.net/images/anime/1764/126627l.jpg" alt="My Hero Academia" class="anime-image">
+                            <div class="anime-info">
+                                <div class="anime-title">My Hero Academia</div>
+                                <div class="anime-genre">Superhéroes</div>
+                            </div>
+                        </div>
+                        
+                        <div class="anime-item">
+                            <img src="https://cdn.myanimelist.net/images/anime/1244/138851l.jpg" alt="Jujutsu Kaisen" class="anime-image">
+                            <div class="anime-info">
+                                <div class="anime-title">Jujutsu Kaisen</div>
+                                <div class="anime-genre">Sobrenatural</div>
+                            </div>
+                        </div>
+                        
+                        <div class="anime-item">
+                            <img src="https://cdn.myanimelist.net/images/anime/10/78745l.jpg" alt="One Punch Man" class="anime-image">
+                            <div class="anime-info">
+                                <div class="anime-title">One Punch Man</div>
+                                <div class="anime-genre">Comedia</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab5" class="tab-content">
+                <div class="card">
+                    <h2>Contacto</h2>
+                    <p>¿Tienes preguntas o sugerencias? ¡No dudes en contactarnos!</p>
+                    
+                    <div class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Nombre</label>
+                            <input type="text" id="name" placeholder="Tu nombre">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" placeholder="tu@email.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Asunto</label>
+                            <input type="text" id="subject" placeholder="Asunto del mensaje">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Mensaje</label>
+                            <textarea id="message" placeholder="Escribe tu mensaje aquí"></textarea>
+                        </div>
+                        
+                        <button class="btn btn-primary" onclick="alert('¡Mensaje enviado! Te contactaremos pronto.')">Enviar Mensaje</button>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <h3>Información de Contacto</h3>
+                        <p><i class="fas fa-envelope"></i> Email: florezfranco706@gmail.com</p>
+                        <p><i class="fas fa-phone"></i> Teléfono: 3114319898</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Dirección: Calle, 123</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 4568 Mundo Anime. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        function openTab(evt, tabId) {
+            // Ocultar todos los contenidos
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(c => c.classList.remove('active'));
+            
+            // Quitar "active" de todas las pestañas
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            
+            // Mostrar el contenido seleccionado
+            document.getElementById(tabId).classList.add('active');
+            
+            // Activar la pestaña clicada
+            evt.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
